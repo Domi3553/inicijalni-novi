@@ -1,24 +1,4 @@
 <!DOCTYPE html>
-<<<<<<< HEAD
-<html lang="hr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SecureLine — informacijska sigurnost za tvrtke</title>
-<meta name="description" content="SecureLine analizira sigurnost web sustava i educira zaposlenike o informacijskoj sigurnosti. Sigurnost bez kompromisa.">
-<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <?php
-  echo "Dobro došli na stranicu"
-  ?>
-
-  <?php include "header.php"; ?>
-
-
-<a class="skip-link" href="#main">Preskoči na sadržaj</a>
-=======
 <!-- TSD-4RT | DB | 20. 10. 2026. -->
 <?php
 $naslov = 'SecureLine — informacijska sigurnost za tvrtke';
@@ -26,7 +6,6 @@ $opis = 'SecureLine analizira sigurnost web sustava i educira zaposlenike o info
 $aktivna = 'index';
 include 'includes/header.php';
 ?>
->>>>>>> 68898ea10bc127f0d65f2ae39818bd83a5497d94
 
 <main id="main">
 
@@ -187,11 +166,7 @@ include 'includes/header.php';
         <h2>Prijavite se na naše novosti</h2>
         <p>Kratke obavijesti o novim člancima i sigurnosnim upozorenjima. Bez spama.</p>
       </div>
-<<<<<<< HEAD
-      <form class="newsletter-form" data-ajax action="https://formspree.io/f/mppqjgra" method="POST" data-success-message="Hvala na prijavi! Provjerite svoj inbox.">
-=======
       <form class="newsletter-form" data-ajax novalidate action="https://formspree.io/f/mppqjgra" method="POST" data-success-message="Hvala na prijavi! Provjerite svoj inbox.">
->>>>>>> 68898ea10bc127f0d65f2ae39818bd83a5497d94
         <input type="email" name="email" placeholder="vaš e-mail" aria-label="E-mail adresa" required>
         <button type="submit" class="btn btn-primary">Prijavi se</button>
         <p class="newsletter-fineprint">Vašu e-mail adresu nikada ne dijelimo s trećim stranama. Odjava je moguća u svakom trenutku — pogledajte <a href="privatnost.php">politiku privatnosti</a>.</p>
@@ -202,14 +177,4 @@ include 'includes/header.php';
 
 
 </main>
-<<<<<<< HEAD
-<script src="js/main.js"></script>
-
-<?php include "footer.php"; ?>
-
-
-</body>
-</html>
-=======
 <?php include 'includes/footer.php'; ?>
->>>>>>> 68898ea10bc127f0d65f2ae39818bd83a5497d94
