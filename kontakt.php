@@ -8,6 +8,7 @@ $aktivna = 'kontakt';
 date_default_timezone_set('Europe/Zagreb');
 $dan = (int) date("N");
 $sat = (int) date("G");
+$dan = 5; $sat = 16;
 
 if ($dan >= 1 && $dan <= 5 && $sat >= 8 && $sat < 16) {
     $poruka = 'Otvoreno — radimo do 16:00';
