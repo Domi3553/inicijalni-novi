@@ -263,6 +263,8 @@ section{padding:72px 0;}
 .pricing-table tbody tr:last-child td{border-bottom:none;}
 .pricing-table td.price{font-weight:600;font-family:var(--font-display);white-space:nowrap;}
 .pricing-table td.cat{color:var(--text-muted);}
+.pricing-table tr.popust td{background:#E7F1EC;}
+.pricing-table tr.popust td.price{color:var(--teal);}
 .hours-table{width:100%;border-collapse:collapse;font-size:15px;}
 .hours-table th,.hours-table td{padding:10px 0;border-bottom:1px solid var(--steel-300);text-align:left;}
 .hours-table th{font-weight:600;}

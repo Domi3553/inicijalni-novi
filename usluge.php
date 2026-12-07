@@ -9,6 +9,10 @@ $cijenaAnaliza = 1200;
 $cijenaEdukacija = 450;
 $cijenaPolitike = 800;
 
+const CIJENA_PO_RACUNALU = 12;
+const PRAG_ZA_POPUST = 20;
+const POPUST_POSTOTAK = 10;
+
 include 'includes/header.php';
 ?>
 
@@ -106,6 +110,36 @@ include 'includes/header.php';
       </table>
       </div>
       <p class="pricing-note">Cijena analize sigurnosti weba i izrade sigurnosnih politika ovisi o opsegu sustava i dogovara se pojedinačno. Pošaljite upit za personaliziranu ponudu.</p>
+
+      <div class="section-head" style="margin-top:56px;">
+        <h2>Mjesečno održavanje računala</h2>
+        <p><?= CIJENA_PO_RACUNALU ?> € po računalu mjesečno. Za <?= PRAG_ZA_POPUST ?> i više računala cijeli iznos umanjuje se za <?= POPUST_POSTOTAK ?> %.</p>
+      </div>
+
+      <div class="table-scroll">
+      <table class="pricing-table">
+        <thead>
+          <tr>
+            <th>Broj računala</th>
+            <th>Mjesečno</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php
+          for ($broj = 5; $broj <= 50; $broj += 5) {
+              $iznos = $broj * CIJENA_PO_RACUNALU;
+              $klasaRetka = '';
+              if ($broj >= PRAG_ZA_POPUST) {
+                  $iznos = $iznos * (100 - POPUST_POSTOTAK) / 100;
+                  $klasaRetka = ' class="popust"';
+              }
+              echo "<tr$klasaRetka><td>$broj</td><td class=\"price\">" . number_format($iznos, 2, ',', '.') . " €</td></tr>\n";
+          }
+          ?>
+        </tbody>
+      </table>
+      </div>
+      <p class="pricing-note">Istaknuti retci uključuju popust od <?= POPUST_POSTOTAK ?> %.</p>
 
       <div style="margin-top:28px;">
         <a href="kontakt.php" class="btn btn-primary">Zatraži ponudu</a>
