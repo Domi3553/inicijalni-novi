@@ -26,3 +26,11 @@ for ($i = 1; $i <= 100; $i++) {
     $zbroj += $i;
 }
 echo "Zbroj od 1 do 100: $zbroj\n\n";
+
+echo "=== A2 — praćenje izvođenja ===\n";
+$z = 0;
+for ($i = 1; $i <= 4; $i++) {
+    $z += $i * 2;
+    echo "prolaz $i: \$z = $z\n";
+}
+echo "\$i nakon petlje: $i\n\n";
