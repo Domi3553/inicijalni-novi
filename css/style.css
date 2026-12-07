@@ -322,6 +322,7 @@ section{padding:72px 0;}
 .calendar thead th{background:var(--ink);color:var(--on-ink);font-family:var(--font-display);font-weight:500;font-size:14px;}
 .calendar td.vikend{background:var(--steel-100);color:var(--danger);}
 .calendar thead th.vikend{background:var(--ink-soft);color:var(--brass);}
+.calendar td.danas{background:var(--brass);color:var(--ink);font-weight:700;}
 
 /* newsletter band */
 .newsletter{

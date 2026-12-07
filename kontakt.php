@@ -166,14 +166,24 @@ include 'includes/header.php';
 
   <section class="section-steel">
     <div class="container">
+      <?php
+      $kalMjesec = (int) date("n");
+      $kalGodina = (int) date("Y");
+      $danasDatum = (int) date("j");
+      $prviUMjesecu = mktime(0, 0, 0, $kalMjesec, 1, $kalGodina);
+      $brojDana = (int) date("t", $prviUMjesecu);
+      $prviDanUTjednu = (int) date("N", $prviUMjesecu);
+      $nazivMjeseca = match ($kalMjesec) {
+          1 => 'siječanj', 2 => 'veljača', 3 => 'ožujak', 4 => 'travanj',
+          5 => 'svibanj', 6 => 'lipanj', 7 => 'srpanj', 8 => 'kolovoz',
+          9 => 'rujan', 10 => 'listopad', 11 => 'studeni', 12 => 'prosinac',
+      };
+      ?>
       <div class="section-head">
-        <h2>Kalendar — listopad 2026.</h2>
+        <h2>Kalendar — <?= $nazivMjeseca ?> <?= $kalGodina ?>.</h2>
         <p>Subotom radimo skraćeno, a nedjeljom ne radimo.</p>
       </div>
-      <?php
-      $brojDana = 31;
-      $prviDanUTjednu = 4;
-      ?>
+
       <div class="table-scroll">
       <table class="calendar">
         <thead>
@@ -193,6 +203,9 @@ include 'includes/header.php';
                   $stupac = 0;
               }
               $klasa = $stupac >= 5 ? ' class="vikend"' : '';
+              if ($d === $danasDatum) {
+                  $klasa = ' class="danas"';
+              }
               echo "<td$klasa>$d</td>";
               $stupac++;
           }

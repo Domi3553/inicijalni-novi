@@ -58,3 +58,9 @@ for ($i = 1; $i <= 10; $i++) {
     echo $i . " ";
 }
 echo "\n";
+
+echo "\n=== D razina 3 — usluge ===\n";
+$usluge = ["Analiza sigurnosti weba", "Edukacija zaposlenika", "Sigurnosne politike"];
+for ($i = 0; $i < count($usluge); $i++) {
+    echo ($i + 1) . ". " . $usluge[$i] . "\n";
+}
