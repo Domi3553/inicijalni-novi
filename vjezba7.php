@@ -46,3 +46,15 @@ while (10 ** $n / $pokusajaUSekundi <= $godinaUSekundama) {
 echo "Najmanji broj znamenki: $n\n";
 echo "(" . number_format(10 ** $n / $pokusajaUSekundi / 86400, 0, ',', '.') . " dana za sve kombinacije)\n";
 echo "\n";
+
+echo "=== B2 — break i continue ===\n";
+for ($i = 1; $i <= 10; $i++) {
+    if ($i % 3 === 0) {
+        continue;
+    }
+    if ($i > 7) {
+        break;
+    }
+    echo $i . " ";
+}
+echo "\n";
