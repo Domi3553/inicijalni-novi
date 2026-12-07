@@ -59,3 +59,58 @@ if ($godina < 2023) {
     echo number_format($cijenaEur, 2, ',', '.') . " €\n";
 }
 echo "\n";
+
+echo "=== B2 — match: današnji dan ===\n";
+
+$danUTjednu = (int) date("N");
+$nazivDana = match ($danUTjednu) {
+    1 => "ponedjeljak",
+    2 => "utorak",
+    3 => "srijeda",
+    4 => "četvrtak",
+    5 => "petak",
+    6 => "subota",
+    7 => "nedjelja",
+};
+echo "Danas je $nazivDana.\n\n";
+
+echo "=== B2 — switch: prvo slovo imena ===\n";
+
+$ime = "Karlo";
+switch (strtolower($ime[0])) {
+    case "a":
+    case "e":
+    case "i":
+    case "o":
+    case "u":
+        echo "$ime: Ime počinje samoglasnikom\n";
+        break;
+    default:
+        echo "$ime: Ime počinje suglasnikom\n";
+}
+
+$ime = "zdenko";
+switch (strtolower($ime[0])) {
+    case "a":
+    case "e":
+    case "i":
+    case "o":
+    case "u":
+        echo "$ime: Ime počinje samoglasnikom\n";
+        break;
+    default:
+        echo "$ime: Ime počinje suglasnikom\n";
+}
+
+$ime = "ana";
+switch (strtolower($ime[0])) {
+    case "a":
+    case "e":
+    case "i":
+    case "o":
+    case "u":
+        echo "$ime: Ime počinje samoglasnikom\n";
+        break;
+    default:
+        echo "$ime: Ime počinje suglasnikom\n";
+}
