@@ -210,6 +210,13 @@ section{padding:72px 0;}
 .service-card .icon{width:40px;height:40px;color:var(--teal);margin-bottom:16px;}
 .service-card h3{margin-bottom:8px;}
 .service-card p{color:var(--text-muted);margin-bottom:14px;font-size:15px;}
+.service-card .service-price{font-family:var(--font-display);font-weight:600;color:var(--text);margin-bottom:10px;}
+.badge-povoljno{
+  display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 8px;
+  font-size:12px;font-weight:600;font-family:var(--font-body);
+  background:#E7F1EC;color:var(--teal);border:1px solid var(--teal);border-radius:999px;
+}
+.hero .hero-greeting{color:var(--brass);font-weight:600;margin-bottom:6px;}
 
 .article-card{
   border:1px solid var(--steel-300);border-radius:var(--radius);overflow:hidden;

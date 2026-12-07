@@ -4,6 +4,17 @@
 $naslov = 'SecureLine — informacijska sigurnost za tvrtke';
 $opis = 'SecureLine analizira sigurnost web sustava i educira zaposlenike o informacijskoj sigurnosti. Sigurnost bez kompromisa.';
 $aktivna = 'index';
+
+date_default_timezone_set('Europe/Zagreb');
+$sat = (int) date("G");
+if ($sat < 12) {
+    $pozdrav = 'Dobro jutro';
+} elseif ($sat < 18) {
+    $pozdrav = 'Dobar dan';
+} else {
+    $pozdrav = 'Dobra večer';
+}
+
 include 'includes/header.php';
 ?>
 
@@ -12,6 +23,7 @@ include 'includes/header.php';
   <section class="hero">
     <div class="container">
       <div>
+        <p class="hero-greeting"><?= $pozdrav ?>!</p>
         <p class="hero-eyebrow">Informacijska sigurnost</p>
         <h1>Štitimo ono što je bitno za vaše poslovanje</h1>
         <p>Analiziramo sigurnost vaših web sustava i educiramo zaposlenike da prepoznaju prijetnje prije nego što postanu problem.</p>

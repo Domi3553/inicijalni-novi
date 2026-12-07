@@ -4,6 +4,11 @@
 $naslov = 'Usluge i cjenik — SecureLine';
 $opis = 'Analiza sigurnosti web sustava, edukacija zaposlenika i izrada sigurnosnih politika. Pogledajte cjenik edukacija po satu.';
 $aktivna = 'usluge';
+
+$cijenaAnaliza = 1200;
+$cijenaEdukacija = 450;
+$cijenaPolitike = 800;
+
 include 'includes/header.php';
 ?>
 
@@ -28,7 +33,8 @@ include 'includes/header.php';
             <rect x="12" y="15" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
             <path d="M14.5 15V13A3 3 0 0 1 20.5 13V15" stroke="currentColor" stroke-width="1.6" fill="none"/>
           </svg>
-          <h3>Analiza sigurnosti weba</h3>
+          <h3>Analiza sigurnosti weba<?php if ($cijenaAnaliza < 500) { echo ' <span class="badge-povoljno">Povoljno</span>'; } ?></h3>
+          <p class="service-price">od <?= number_format($cijenaAnaliza, 2, ',', '.') ?> € + PDV</p>
           <p>Provjeravamo vaše web stranice i aplikacije i tražimo ranjivosti prije nego što ih pronađe netko drugi. Nakon analize dobivate izvještaj s jasno rangiranim nalazima i preporukama za popravak.</p>
         </div>
 
@@ -38,7 +44,8 @@ include 'includes/header.php';
             <path d="M6 32C6 25 10 21 15 21C20 21 24 25 24 32" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
             <path d="M28 15 L35 18V24C35 29 31.5 32.5 28 34C24.5 32.5 21 29 21 24V18L28 15Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
           </svg>
-          <h3>Edukacija zaposlenika</h3>
+          <h3>Edukacija zaposlenika<?php if ($cijenaEdukacija < 500) { echo ' <span class="badge-povoljno">Povoljno</span>'; } ?></h3>
+          <p class="service-price">od <?= number_format($cijenaEdukacija, 2, ',', '.') ?> € + PDV</p>
           <p>Radionice o prepoznavanju phishinga, sigurnim lozinkama i svakodnevnim rizicima — prilagođene i općim zaposlenicima i IT timovima. Uključuje i simulirane phishing kampanje po dogovoru.</p>
         </div>
 
@@ -49,7 +56,8 @@ include 'includes/header.php';
             <line x1="15" y1="19" x2="25" y2="19" stroke="currentColor" stroke-width="1.6"/>
             <path d="M15 25 L18 28 L25 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
           </svg>
-          <h3>Sigurnosne politike</h3>
+          <h3>Sigurnosne politike<?php if ($cijenaPolitike < 500) { echo ' <span class="badge-povoljno">Povoljno</span>'; } ?></h3>
+          <p class="service-price">od <?= number_format($cijenaPolitike, 2, ',', '.') ?> € + PDV</p>
           <p>Pomažemo definirati jasna pravila i procedure za rukovanje podacima, lozinkama i pristupom sustavima — dokumente koje vaš tim doista razumije i koristi.</p>
         </div>
 
