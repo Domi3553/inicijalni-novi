@@ -41,7 +41,7 @@
         <p>Ivana Gundulića 14<br>43500 Daruvar</p>
         <p><a href="mailto:info@secureline.hr">info@secureline.hr</a></p>
         <p><a href="tel:+38543123456">+385 43 123 456</a></p>
-        <p>Pon–Pet: 8:00–16:00</p>
+        <p>Pon–Pet: 8:00–16:00<br>Sub: 9:00–13:00</p>
       </div>
 
       <div class="footer-col">

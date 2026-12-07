@@ -4,6 +4,22 @@
 $naslov = 'Kontakt — SecureLine';
 $opis = 'Javite nam se za ponudu analize sigurnosti weba ili edukacije zaposlenika. Adresa: Ivana Gundulića 14, Daruvar.';
 $aktivna = 'kontakt';
+
+date_default_timezone_set('Europe/Zagreb');
+$dan = (int) date("N");
+$sat = (int) date("G");
+
+if ($dan >= 1 && $dan <= 5 && $sat >= 8 && $sat < 16) {
+    $poruka = 'Otvoreno — radimo do 16:00';
+    $klasa = 'status-otvoreno';
+} elseif ($dan === 6 && $sat >= 9 && $sat < 13) {
+    $poruka = 'Otvoreno — radimo do 13:00';
+    $klasa = 'status-otvoreno';
+} else {
+    $poruka = 'Zatvoreno';
+    $klasa = 'status-zatvoreno';
+}
+
 include 'includes/header.php';
 ?>
 
@@ -67,7 +83,18 @@ include 'includes/header.php';
             <p><strong>Adresa</strong><br>Ivana Gundulića 14, 43500 Daruvar</p>
             <p><strong>E-mail</strong><br><a href="mailto:info@secureline.hr">info@secureline.hr</a></p>
             <p><strong>Telefon</strong><br><a href="tel:+38543123456">+385 43 123 456</a></p>
-            <p style="margin-bottom:0;"><strong>Radno vrijeme</strong><br>Ponedjeljak–petak, 8:00–16:00</p>
+          </div>
+
+          <div class="card" style="margin-bottom:24px;">
+            <h2 style="margin-bottom:16px;">Radno vrijeme</h2>
+            <table class="hours-table">
+              <tbody>
+                <tr><th scope="row">Ponedjeljak – petak</th><td>8:00 – 16:00</td></tr>
+                <tr><th scope="row">Subota</th><td>9:00 – 13:00</td></tr>
+                <tr><th scope="row">Nedjelja</th><td>ne radimo</td></tr>
+              </tbody>
+            </table>
+            <p class="status <?= $klasa ?>"><?= $poruka ?></p>
           </div>
 
           <div class="map-embed">
