@@ -1,0 +1,28 @@
+<?php
+// TSD-4RT | DB | 7. 12. 2026.
+header('Content-Type: text/plain; charset=utf-8');
+
+echo "=== A1 — brojevi od 1 do 10 ===\n";
+for ($i = 1; $i <= 10; $i++) {
+    echo $i . " ";
+}
+echo "\n\n";
+
+echo "=== A1 — parni brojevi od 2 do 20 (samo promjenom koraka) ===\n";
+for ($i = 2; $i <= 20; $i += 2) {
+    echo $i . " ";
+}
+echo "\n\n";
+
+echo "=== A1 — odbrojavanje ===\n";
+for ($i = 10; $i >= 1; $i--) {
+    echo $i . " ";
+}
+echo "Start!\n\n";
+
+echo "=== A1 — zbroj od 1 do 100 ===\n";
+$zbroj = 0;
+for ($i = 1; $i <= 100; $i++) {
+    $zbroj += $i;
+}
+echo "Zbroj od 1 do 100: $zbroj\n\n";
