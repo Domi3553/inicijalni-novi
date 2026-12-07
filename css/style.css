@@ -267,6 +267,8 @@ section{padding:72px 0;}
 .hours-table th,.hours-table td{padding:10px 0;border-bottom:1px solid var(--steel-300);text-align:left;}
 .hours-table th{font-weight:600;}
 .hours-table td{text-align:right;color:var(--text-muted);}
+.hours-table tr.danas th,.hours-table tr.danas td{color:var(--text);background:#FBF4E6;}
+.hours-table tr.danas th{box-shadow:inset 3px 0 0 var(--brass);padding-left:10px;}
 .status{
   margin:16px 0 0;padding:10px 14px;border-radius:var(--radius-sm);
   font-weight:600;font-size:15px;

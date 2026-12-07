@@ -101,9 +101,26 @@ include 'includes/header.php';
             <h2 style="margin-bottom:16px;">Radno vrijeme</h2>
             <table class="hours-table">
               <tbody>
-                <tr><th scope="row">Ponedjeljak – petak</th><td>8:00 – 16:00</td></tr>
-                <tr><th scope="row">Subota</th><td>9:00 – 13:00</td></tr>
-                <tr><th scope="row">Nedjelja</th><td>ne radimo</td></tr>
+                <?php
+                for ($d = 1; $d <= 7; $d++) {
+                    $naziv = match ($d) {
+                        1 => 'Ponedjeljak',
+                        2 => 'Utorak',
+                        3 => 'Srijeda',
+                        4 => 'Četvrtak',
+                        5 => 'Petak',
+                        6 => 'Subota',
+                        7 => 'Nedjelja',
+                    };
+                    $vrijeme = match ($d) {
+                        1, 2, 3, 4, 5 => '8:00 – 16:00',
+                        6 => '9:00 – 13:00',
+                        7 => 'ne radimo',
+                    };
+                    $danasKlasa = $d === $dan ? ' class="danas"' : '';
+                    echo "<tr$danasKlasa><th scope=\"row\">$naziv</th><td>$vrijeme</td></tr>\n";
+                }
+                ?>
               </tbody>
             </table>
             <p class="status <?= $klasa ?>"><?= $poruka ?></p>
