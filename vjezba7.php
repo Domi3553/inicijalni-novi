@@ -34,3 +34,15 @@ for ($i = 1; $i <= 4; $i++) {
     echo "prolaz $i: \$z = $z\n";
 }
 echo "\$i nakon petlje: $i\n\n";
+
+echo "=== B1 — PIN ===\n";
+$pokusajaUSekundi = 1000;
+$godinaUSekundama = 365 * 24 * 60 * 60;
+
+$n = 1;
+while (10 ** $n / $pokusajaUSekundi <= $godinaUSekundama) {
+    $n++;
+}
+echo "Najmanji broj znamenki: $n\n";
+echo "(" . number_format(10 ** $n / $pokusajaUSekundi / 86400, 0, ',', '.') . " dana za sve kombinacije)\n";
+echo "\n";
