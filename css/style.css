@@ -317,6 +317,12 @@ section{padding:72px 0;}
 .testimonial blockquote{margin:0;font-size:15px;color:var(--text);}
 .testimonial figcaption{font-size:14px;font-weight:600;color:var(--text-muted);margin-top:auto;}
 
+.calendar{width:100%;max-width:560px;border-collapse:collapse;background:var(--card);border:1px solid var(--steel-300);}
+.calendar th,.calendar td{width:14.28%;padding:10px 6px;text-align:center;border:1px solid var(--steel-300);font-size:15px;}
+.calendar thead th{background:var(--ink);color:var(--on-ink);font-family:var(--font-display);font-weight:500;font-size:14px;}
+.calendar td.vikend{background:var(--steel-100);color:var(--danger);}
+.calendar thead th.vikend{background:var(--ink-soft);color:var(--brass);}
+
 /* newsletter band */
 .newsletter{
   background:var(--steel-100);border-top:1px solid var(--steel-300);border-bottom:1px solid var(--steel-300);

@@ -164,5 +164,49 @@ include 'includes/header.php';
     </div>
   </section>
 
+  <section class="section-steel">
+    <div class="container">
+      <div class="section-head">
+        <h2>Kalendar — listopad 2026.</h2>
+        <p>Subotom radimo skraćeno, a nedjeljom ne radimo.</p>
+      </div>
+      <?php
+      $brojDana = 31;
+      $prviDanUTjednu = 4;
+      ?>
+      <div class="table-scroll">
+      <table class="calendar">
+        <thead>
+          <tr><th>Po</th><th>Ut</th><th>Sr</th><th>Če</th><th>Pe</th><th class="vikend">Su</th><th class="vikend">Ne</th></tr>
+        </thead>
+        <tbody>
+          <?php
+          $stupac = 0;
+          echo "<tr>";
+          for ($i = 1; $i < $prviDanUTjednu; $i++) {
+              echo "<td></td>";
+              $stupac++;
+          }
+          for ($d = 1; $d <= $brojDana; $d++) {
+              if ($stupac === 7) {
+                  echo "</tr>\n<tr>";
+                  $stupac = 0;
+              }
+              $klasa = $stupac >= 5 ? ' class="vikend"' : '';
+              echo "<td$klasa>$d</td>";
+              $stupac++;
+          }
+          while ($stupac < 7) {
+              echo "<td></td>";
+              $stupac++;
+          }
+          echo "</tr>\n";
+          ?>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
 </main>
 <?php include 'includes/footer.php'; ?>
