@@ -78,6 +78,30 @@ include 'includes/header.php';
               </div>
             </div>
 
+            <div class="form-row">
+              <div class="form-field">
+                <label for="zaposlenici">Broj zaposlenika</label>
+                <select id="zaposlenici" name="zaposlenici">
+                  <?php
+                  for ($broj = 10; $broj <= 200; $broj += 10) {
+                      echo "<option value=\"$broj\">$broj</option>\n";
+                  }
+                  ?>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="osnutak">Godina osnutka vaše tvrtke</label>
+                <select id="osnutak" name="osnutak">
+                  <?php
+                  $tekucaGodina = (int) date("Y");
+                  for ($g = $tekucaGodina; $g >= 1990; $g--) {
+                      echo "<option value=\"$g\">$g.</option>\n";
+                  }
+                  ?>
+                </select>
+              </div>
+            </div>
+
             <div class="form-field">
               <label for="poruka">Poruka <span class="req">*</span></label>
               <textarea id="poruka" name="poruka" required></textarea>

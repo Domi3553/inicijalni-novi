@@ -288,12 +288,12 @@ section{padding:72px 0;}
   display:block;font-weight:600;font-size:14px;margin-bottom:6px;
 }
 .form-field .req{color:var(--danger);}
-.form-field input,.form-field textarea{
+.form-field input,.form-field textarea,.form-field select{
   width:100%;padding:12px 14px;font-size:15px;font-family:inherit;
   border:1px solid var(--steel-300);border-radius:var(--radius-sm);
   background:var(--card);color:var(--text);
 }
-.form-field input:focus,.form-field textarea:focus{
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{
   outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal);
 }
 .form-field textarea{resize:vertical;min-height:130px;}
