@@ -10,3 +10,18 @@ var_dump(0 == "");
 var_dump("abc" == 0);
 var_dump(null == false);
 echo "\n";
+
+echo "=== A2 — logički operatori ===\n";
+
+$dan = 3; $sat = 10;
+echo "dan = $dan, sat = $sat: ";
+var_dump($sat >= 8 && $sat <= 15 && $dan >= 1 && $dan <= 5);
+
+$dan = 5; $sat = 16;
+echo "dan = $dan, sat = $sat: ";
+var_dump($sat >= 8 && $sat <= 15 && $dan >= 1 && $dan <= 5);
+
+$dan = 6; $sat = 9;
+echo "dan = $dan, sat = $sat: ";
+var_dump($sat >= 8 && $sat <= 15 && $dan >= 1 && $dan <= 5);
+echo "\n";
