@@ -16,7 +16,19 @@ if ($dan >= 1 && $dan <= 5 && $sat >= 8 && $sat < 16) {
     $poruka = 'Otvoreno — radimo do 13:00';
     $klasa = 'status-otvoreno';
 } else {
-    $poruka = 'Zatvoreno';
+    if ($dan >= 1 && $dan <= 5 && $sat < 8) {
+        $poruka = 'Zatvoreno — otvaramo danas u 8:00';
+    } elseif ($dan === 6 && $sat < 9) {
+        $poruka = 'Zatvoreno — otvaramo danas u 9:00';
+    } elseif ($dan >= 1 && $dan <= 4) {
+        $poruka = 'Zatvoreno — otvaramo sutra u 8:00';
+    } elseif ($dan === 5) {
+        $poruka = 'Zatvoreno — otvaramo sutra u 9:00';
+    } elseif ($dan === 6) {
+        $poruka = 'Zatvoreno — otvaramo u ponedjeljak u 8:00';
+    } else {
+        $poruka = 'Zatvoreno — otvaramo sutra u 8:00';
+    }
     $klasa = 'status-zatvoreno';
 }
 
