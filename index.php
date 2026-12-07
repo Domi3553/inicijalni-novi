@@ -103,6 +103,41 @@ include 'includes/header.php';
     </div>
   </section>
 
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-head">
+        <h2>Što kažu naši klijenti</h2>
+        <p>Iskustva tvrtki s kojima smo radili na analizi sigurnosti i edukaciji zaposlenika.</p>
+      </div>
+      <div class="grid-3">
+        <?php
+        $ocjena1 = 5;
+        $ocjena2 = 4;
+        $ocjena3 = 3;
+        ?>
+
+        <figure class="card testimonial">
+          <p class="stars" aria-label="Ocjena <?= $ocjena1 ?> od 5"><?php for ($z = 1; $z <= 5; $z++) { echo $z <= $ocjena1 ? '★' : '☆'; } ?></p>
+          <blockquote>„Nakon radionice nitko u uredu više ne klikće na sumnjive poveznice. Konkretno i bez žargona.”</blockquote>
+          <figcaption>Marija K., računovodstveni ured</figcaption>
+        </figure>
+
+        <figure class="card testimonial">
+          <p class="stars" aria-label="Ocjena <?= $ocjena2 ?> od 5"><?php for ($z = 1; $z <= 5; $z++) { echo $z <= $ocjena2 ? '★' : '☆'; } ?></p>
+          <blockquote>„Analiza je pronašla dvije ozbiljne ranjivosti u našoj web trgovini. Izvještaj je bio jasan i lako smo ih popravili.”</blockquote>
+          <figcaption>Ivan P., web trgovina</figcaption>
+        </figure>
+
+        <figure class="card testimonial">
+          <p class="stars" aria-label="Ocjena <?= $ocjena3 ?> od 5"><?php for ($z = 1; $z <= 5; $z++) { echo $z <= $ocjena3 ? '★' : '☆'; } ?></p>
+          <blockquote>„Korisne sigurnosne politike, iako nam je trebalo malo više vremena da ih uvedemo u svakodnevni rad.”</blockquote>
+          <figcaption>Ana M., proizvodna tvrtka</figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
   <section class="section-steel">
     <div class="container">
       <div class="section-head">
