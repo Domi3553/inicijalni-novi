@@ -25,3 +25,37 @@ $dan = 6; $sat = 9;
 echo "dan = $dan, sat = $sat: ";
 var_dump($sat >= 8 && $sat <= 15 && $dan >= 1 && $dan <= 5);
 echo "\n";
+
+echo "=== B1 — cijena prema godini ===\n";
+
+$cijenaEur = 40;
+$tecaj = 7.53450;
+$cijenaKn = $cijenaEur * $tecaj;
+
+$godina = 2022;
+if ($godina < 2023) {
+    echo number_format($cijenaKn, 2, ',', '.') . " kn\n";
+} elseif ($godina === 2023) {
+    echo number_format($cijenaEur, 2, ',', '.') . " € (" . number_format($cijenaKn, 2, ',', '.') . " kn)\n";
+} else {
+    echo number_format($cijenaEur, 2, ',', '.') . " €\n";
+}
+
+$godina = 2023;
+if ($godina < 2023) {
+    echo number_format($cijenaKn, 2, ',', '.') . " kn\n";
+} elseif ($godina === 2023) {
+    echo number_format($cijenaEur, 2, ',', '.') . " € (" . number_format($cijenaKn, 2, ',', '.') . " kn)\n";
+} else {
+    echo number_format($cijenaEur, 2, ',', '.') . " €\n";
+}
+
+$godina = 2024;
+if ($godina < 2023) {
+    echo number_format($cijenaKn, 2, ',', '.') . " kn\n";
+} elseif ($godina === 2023) {
+    echo number_format($cijenaEur, 2, ',', '.') . " € (" . number_format($cijenaKn, 2, ',', '.') . " kn)\n";
+} else {
+    echo number_format($cijenaEur, 2, ',', '.') . " €\n";
+}
+echo "\n";
