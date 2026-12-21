@@ -1,7 +1,6 @@
 <?php
 // TSD-4RT | DB | 21. 12. 2026.
 
-// A1
 function kvadrat($broj) {
     return $broj * $broj;
 }
@@ -19,7 +18,6 @@ function b($x) {
     return $x * 2;
 }
 
-// B1
 function ukupnoSPdv($cijena, $stopa = 0.25) {
     return $cijena * (1 + $stopa);
 }
@@ -34,9 +32,8 @@ function trajanje($minute) {
     return "$sati h $ostatak min";
 }
 
-// B2
 function povecaj($brojac) {
-    $brojac++;   // mijenja se samo lokalna kopija
+    $brojac++;  
     return $brojac;
 }
 ?>
