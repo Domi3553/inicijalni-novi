@@ -5,8 +5,14 @@ $naslov = 'Usluge i cjenik — SecureLine';
 $opis = 'Analiza sigurnosti web sustava, edukacija zaposlenika i izrada sigurnosnih politika. Pogledajte cjenik edukacija po satu.';
 $trenutnaStranica = 'usluge.php';
 
-require 'podaci/usluge.php';
 require_once "dijelovi/funkcije.php";
+
+$usluge = [
+    ["naziv" => "Analiza sigurnosti weba", "opis" => "Provjera web stranica i aplikacija s izvještajem o ranjivostima", "cijena" => 1200],
+    ["naziv" => "Edukacija zaposlenika",   "opis" => "Radionice o phishingu, lozinkama i svakodnevnim rizicima",       "cijena" => 450],
+    ["naziv" => "Sigurnosne politike",     "opis" => "Pravila i procedure za rad s podacima i pristupima",            "cijena" => 800],
+    ["naziv" => "Testiranje lozinki",      "opis" => "Provjera jačine lozinki i postavki prijave u tvrtki",            "cijena" => 350],
+];
 
 const CIJENA_PO_RACUNALU = 12;
 const PRAG_ZA_POPUST = 20;

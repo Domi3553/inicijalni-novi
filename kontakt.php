@@ -31,7 +31,6 @@ if (jeOtvoreno($dan, $sat)) {
     $klasa = 'status-zatvoreno';
 }
 
-require 'podaci/usluge.php';
 include 'includes/header.php';
 ?>
 
@@ -100,17 +99,6 @@ include 'includes/header.php';
                   ?>
                 </select>
               </div>
-            </div>
-
-            <div class="form-field">
-              <label for="usluga">Zanima me usluga</label>
-              <select id="usluga" name="usluga">
-                <?php
-                foreach ($usluge as $usluga) {
-                    echo "<option value=\"{$usluga['naziv']}\">{$usluga['naziv']}</option>\n";
-                }
-                ?>
-              </select>
             </div>
 
             <div class="form-field">
