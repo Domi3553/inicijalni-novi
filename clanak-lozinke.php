@@ -3,7 +3,7 @@
 <?php
 $naslov = 'Lozinke i dvofaktorska prijava: kratki vodič — SecureLine';
 $opis = 'Zašto je \'Ljeto2024!\' loša lozinka i kako dvofaktorska prijava zaustavlja većinu upada u račune.';
-$aktivna = 'blog';
+$trenutnaStranica = 'blog.php';
 include 'includes/header.php';
 ?>
 

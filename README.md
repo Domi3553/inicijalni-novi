@@ -30,12 +30,14 @@ uvjeti.php              Uvjeti korištenja
 proba.php               Probna stranica s osnovnim PHP varijablama
 includes/header.php     Zajedničko zaglavlje (logotip, izbornik)
 includes/footer.php     Zajedničko podnožje (podaci o tvrtki, pravno, mreže)
+includes/funkcije.php   Konstanta PDV i funkcija cijenaSPdv()
+podaci/usluge.php       Niz usluga (koriste ga Usluge i Kontakt)
 css/style.css           Sav stil
 js/main.js              Mobilni izbornik, validacija formi, slanje na Formspree
 images/favicon.svg      Favicon
 ```
 
-Svaka stranica prije uključivanja zaglavlja postavlja tri varijable: `$naslov`, `$opis` i `$aktivna` (označava aktivnu poveznicu u izborniku).
+Svaka stranica prije uključivanja zaglavlja postavlja tri varijable: `$naslov`, `$opis` i `$trenutnaStranica` (datoteka čija je poveznica u izborniku aktivna). Stavke izbornika su u nizu `$izbornik` u `includes/header.php`.
 
 ## Obrasci (Formspree)
 

@@ -3,11 +3,10 @@
 <?php
 $naslov = 'Usluge i cjenik — SecureLine';
 $opis = 'Analiza sigurnosti web sustava, edukacija zaposlenika i izrada sigurnosnih politika. Pogledajte cjenik edukacija po satu.';
-$aktivna = 'usluge';
+$trenutnaStranica = 'usluge.php';
 
-$cijenaAnaliza = 1200;
-$cijenaEdukacija = 450;
-$cijenaPolitike = 800;
+require 'podaci/usluge.php';
+require 'includes/funkcije.php';
 
 const CIJENA_PO_RACUNALU = 12;
 const PRAG_ZA_POPUST = 20;
@@ -21,7 +20,7 @@ include 'includes/header.php';
   <section class="page-head">
     <div class="container">
       <h1>Usluge</h1>
-      <p>Tri načina kako vam pomažemo smanjiti sigurnosni rizik — tehnički, kroz ljude i kroz jasna pravila.</p>
+      <p>Kako vam pomažemo smanjiti sigurnosni rizik — tehnički, kroz ljude i kroz jasna pravila.</p>
     </div>
   </section>
 
@@ -37,8 +36,8 @@ include 'includes/header.php';
             <rect x="12" y="15" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
             <path d="M14.5 15V13A3 3 0 0 1 20.5 13V15" stroke="currentColor" stroke-width="1.6" fill="none"/>
           </svg>
-          <h3>Analiza sigurnosti weba<?php if ($cijenaAnaliza < 500) { echo ' <span class="badge-povoljno">Povoljno</span>'; } ?></h3>
-          <p class="service-price">od <?= number_format($cijenaAnaliza, 2, ',', '.') ?> € + PDV</p>
+          <h3><?= $usluge[0]["naziv"] ?><?php if ($usluge[0]["cijena"] < 500) { echo ' <span class="badge-povoljno">Povoljno</span>'; } ?></h3>
+          <p class="service-price">od <?= number_format($usluge[0]["cijena"], 2, ',', '.') ?> € + PDV</p>
           <p>Provjeravamo vaše web stranice i aplikacije i tražimo ranjivosti prije nego što ih pronađe netko drugi. Nakon analize dobivate izvještaj s jasno rangiranim nalazima i preporukama za popravak.</p>
         </div>
 
@@ -48,8 +47,8 @@ include 'includes/header.php';
             <path d="M6 32C6 25 10 21 15 21C20 21 24 25 24 32" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
             <path d="M28 15 L35 18V24C35 29 31.5 32.5 28 34C24.5 32.5 21 29 21 24V18L28 15Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
           </svg>
-          <h3>Edukacija zaposlenika<?php if ($cijenaEdukacija < 500) { echo ' <span class="badge-povoljno">Povoljno</span>'; } ?></h3>
-          <p class="service-price">od <?= number_format($cijenaEdukacija, 2, ',', '.') ?> € + PDV</p>
+          <h3><?= $usluge[1]["naziv"] ?><?php if ($usluge[1]["cijena"] < 500) { echo ' <span class="badge-povoljno">Povoljno</span>'; } ?></h3>
+          <p class="service-price">od <?= number_format($usluge[1]["cijena"], 2, ',', '.') ?> € + PDV</p>
           <p>Radionice o prepoznavanju phishinga, sigurnim lozinkama i svakodnevnim rizicima — prilagođene i općim zaposlenicima i IT timovima. Uključuje i simulirane phishing kampanje po dogovoru.</p>
         </div>
 
@@ -60,12 +59,54 @@ include 'includes/header.php';
             <line x1="15" y1="19" x2="25" y2="19" stroke="currentColor" stroke-width="1.6"/>
             <path d="M15 25 L18 28 L25 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
           </svg>
-          <h3>Sigurnosne politike<?php if ($cijenaPolitike < 500) { echo ' <span class="badge-povoljno">Povoljno</span>'; } ?></h3>
-          <p class="service-price">od <?= number_format($cijenaPolitike, 2, ',', '.') ?> € + PDV</p>
+          <h3><?= $usluge[2]["naziv"] ?><?php if ($usluge[2]["cijena"] < 500) { echo ' <span class="badge-povoljno">Povoljno</span>'; } ?></h3>
+          <p class="service-price">od <?= number_format($usluge[2]["cijena"], 2, ',', '.') ?> € + PDV</p>
           <p>Pomažemo definirati jasna pravila i procedure za rukovanje podacima, lozinkama i pristupom sustavima — dokumente koje vaš tim doista razumije i koristi.</p>
         </div>
 
       </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2>Cijene usluga</h2>
+        <p>Početne cijene bez PDV-a i s PDV-om od <?= PDV ?> %.</p>
+      </div>
+
+      <div class="table-scroll">
+      <table class="pricing-table">
+        <thead>
+          <tr>
+            <th>Usluga</th>
+            <th>Opis</th>
+            <th>Bez PDV-a</th>
+            <th>PDV</th>
+            <th>Ukupno</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php
+          $zbrojUkupno = 0;
+          foreach ($usluge as $usluga) {
+              $ukupno = cijenaSPdv($usluga["cijena"]);
+              $iznosPdv = $ukupno - $usluga["cijena"];
+              $zbrojUkupno += $ukupno;
+
+              echo "<tr>";
+              echo "<td>" . $usluga["naziv"] . "</td>";
+              echo "<td class=\"cat\">" . $usluga["opis"] . "</td>";
+              echo "<td class=\"price\">" . number_format($usluga["cijena"], 2, ',', '.') . " €</td>";
+              echo "<td class=\"price\">" . number_format($iznosPdv, 2, ',', '.') . " €</td>";
+              echo "<td class=\"price\">" . number_format($ukupno, 2, ',', '.') . " €</td>";
+              echo "</tr>\n";
+          }
+          ?>
+        </tbody>
+      </table>
+      </div>
+      <p class="pricing-note">Broj usluga: <?= count($usluge) ?>. Zbroj ukupnih cijena: <strong><?= number_format($zbrojUkupno, 2, ',', '.') ?> €</strong>.</p>
     </div>
   </section>
 

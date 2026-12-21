@@ -13,7 +13,7 @@ $jeLokalno = true;                // boolean
 
 $naslov = 'Proba PHP-a — SecureLine';
 $opis = 'Probna stranica s prvim primjerima PHP varijabli.';
-$aktivna = '';
+$trenutnaStranica = 'proba.php';
 include 'includes/header.php';
 ?>
 

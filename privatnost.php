@@ -3,7 +3,7 @@
 <?php
 $naslov = 'Politika privatnosti — SecureLine';
 $opis = 'Kako SecureLine prikuplja, koristi i štiti vaše osobne podatke.';
-$aktivna = '';
+$trenutnaStranica = 'privatnost.php';
 include 'includes/header.php';
 ?>
 

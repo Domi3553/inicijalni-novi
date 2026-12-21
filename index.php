@@ -3,7 +3,7 @@
 <?php
 $naslov = 'SecureLine — informacijska sigurnost za tvrtke';
 $opis = 'SecureLine analizira sigurnost web sustava i educira zaposlenike o informacijskoj sigurnosti. Sigurnost bez kompromisa.';
-$aktivna = 'index';
+$trenutnaStranica = 'index.php';
 
 date_default_timezone_set('Europe/Zagreb');
 $sat = (int) date("G");
@@ -14,6 +14,24 @@ if ($sat < 12) {
 } else {
     $pozdrav = 'Dobra večer';
 }
+
+$misljenja = [
+    [
+        "ime"    => "Marija K., računovodstveni ured",
+        "tekst"  => "„Nakon radionice nitko u uredu više ne klikće na sumnjive poveznice. Konkretno i bez žargona.”",
+        "ocjena" => 5,
+    ],
+    [
+        "ime"    => "Ivan P., web trgovina",
+        "tekst"  => "„Analiza je pronašla dvije ozbiljne ranjivosti u našoj web trgovini. Izvještaj je bio jasan i lako smo ih popravili.”",
+        "ocjena" => 4,
+    ],
+    [
+        "ime"    => "Ana M., proizvodna tvrtka",
+        "tekst"  => "„Korisne sigurnosne politike, iako nam je trebalo malo više vremena da ih uvedemo u svakodnevni rad.”",
+        "ocjena" => 3,
+    ],
+];
 
 include 'includes/header.php';
 ?>
@@ -111,30 +129,18 @@ include 'includes/header.php';
       </div>
       <div class="grid-3">
         <?php
-        $ocjena1 = 5;
-        $ocjena2 = 4;
-        $ocjena3 = 3;
+        $zbrojOcjena = 0;
+        foreach ($misljenja as $misljenje) {
+            $zbrojOcjena += $misljenje["ocjena"];
         ?>
-
         <figure class="card testimonial">
-          <p class="stars" aria-label="Ocjena <?= $ocjena1 ?> od 5"><?php for ($z = 1; $z <= 5; $z++) { echo $z <= $ocjena1 ? '★' : '☆'; } ?></p>
-          <blockquote>„Nakon radionice nitko u uredu više ne klikće na sumnjive poveznice. Konkretno i bez žargona.”</blockquote>
-          <figcaption>Marija K., računovodstveni ured</figcaption>
+          <p class="stars" role="img" aria-label="Ocjena <?= $misljenje["ocjena"] ?> od 5"><?php for ($z = 1; $z <= 5; $z++) { echo $z <= $misljenje["ocjena"] ? '★' : '☆'; } ?></p>
+          <blockquote><?= $misljenje["tekst"] ?></blockquote>
+          <figcaption><?= $misljenje["ime"] ?></figcaption>
         </figure>
-
-        <figure class="card testimonial">
-          <p class="stars" aria-label="Ocjena <?= $ocjena2 ?> od 5"><?php for ($z = 1; $z <= 5; $z++) { echo $z <= $ocjena2 ? '★' : '☆'; } ?></p>
-          <blockquote>„Analiza je pronašla dvije ozbiljne ranjivosti u našoj web trgovini. Izvještaj je bio jasan i lako smo ih popravili.”</blockquote>
-          <figcaption>Ivan P., web trgovina</figcaption>
-        </figure>
-
-        <figure class="card testimonial">
-          <p class="stars" aria-label="Ocjena <?= $ocjena3 ?> od 5"><?php for ($z = 1; $z <= 5; $z++) { echo $z <= $ocjena3 ? '★' : '☆'; } ?></p>
-          <blockquote>„Korisne sigurnosne politike, iako nam je trebalo malo više vremena da ih uvedemo u svakodnevni rad.”</blockquote>
-          <figcaption>Ana M., proizvodna tvrtka</figcaption>
-        </figure>
-
+        <?php } ?>
       </div>
+      <p class="prosjek-ocjena">Prosječna ocjena: <?= number_format($zbrojOcjena / count($misljenja), 1, ',', '.') ?></p>
     </div>
   </section>
 

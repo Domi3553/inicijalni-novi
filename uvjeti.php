@@ -3,7 +3,7 @@
 <?php
 $naslov = 'Uvjeti korištenja — SecureLine';
 $opis = 'Uvjeti korištenja web stranice SecureLine.';
-$aktivna = '';
+$trenutnaStranica = 'uvjeti.php';
 include 'includes/header.php';
 ?>
 

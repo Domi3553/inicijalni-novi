@@ -3,7 +3,7 @@
 <?php
 $naslov = 'Novosti — SecureLine';
 $opis = 'Svi članci SecureLine tima o informacijskoj sigurnosti: phishing, lozinke, ransomware i drugo.';
-$aktivna = 'blog';
+$trenutnaStranica = 'blog.php';
 include 'includes/header.php';
 ?>
 

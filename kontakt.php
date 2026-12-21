@@ -3,7 +3,7 @@
 <?php
 $naslov = 'Kontakt — SecureLine';
 $opis = 'Javite nam se za ponudu analize sigurnosti weba ili edukacije zaposlenika. Adresa: Ivana Gundulića 14, Daruvar.';
-$aktivna = 'kontakt';
+$trenutnaStranica = 'kontakt.php';
 
 date_default_timezone_set('Europe/Zagreb');
 $dan = (int) date("N");
@@ -32,6 +32,7 @@ if ($dan >= 1 && $dan <= 5 && $sat >= 8 && $sat < 16) {
     $klasa = 'status-zatvoreno';
 }
 
+require 'podaci/usluge.php';
 include 'includes/header.php';
 ?>
 
@@ -100,6 +101,17 @@ include 'includes/header.php';
                   ?>
                 </select>
               </div>
+            </div>
+
+            <div class="form-field">
+              <label for="usluga">Zanima me usluga</label>
+              <select id="usluga" name="usluga">
+                <?php
+                foreach ($usluge as $usluga) {
+                    echo "<option value=\"{$usluga['naziv']}\">{$usluga['naziv']}</option>\n";
+                }
+                ?>
+              </select>
             </div>
 
             <div class="form-field">

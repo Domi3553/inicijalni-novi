@@ -132,7 +132,7 @@ button{font-family:inherit;}
   padding:6px 2px;border-bottom:2px solid transparent;
 }
 .main-nav a:hover{color:var(--teal);text-decoration:none;}
-.main-nav a[aria-current="page"]{border-bottom-color:var(--brass);}
+.main-nav a.aktivna{border-bottom-color:var(--brass);}
 
 .nav-toggle{
   display:none;
@@ -313,6 +313,7 @@ section{padding:72px 0;}
 .form-status.err{background:#F8E9E5;color:var(--danger);border:1px solid var(--danger);}
 
 .testimonial{margin:0;display:flex;flex-direction:column;gap:12px;}
+.prosjek-ocjena{margin:24px 0 0;font-weight:600;}
 .testimonial .stars{color:var(--brass);font-size:22px;letter-spacing:2px;margin:0;}
 .testimonial blockquote{margin:0;font-size:15px;color:var(--text);}
 .testimonial figcaption{font-size:14px;font-weight:600;color:var(--text-muted);margin-top:auto;}

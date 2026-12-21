@@ -3,7 +3,7 @@
 <?php
 $naslov = 'O nama — SecureLine';
 $opis = 'Upoznajte SecureLine: misiju, viziju i tim stručnjaka za informacijsku sigurnost iz Daruvara.';
-$aktivna = 'o-nama';
+$trenutnaStranica = 'o-nama.php';
 include 'includes/header.php';
 ?>
 

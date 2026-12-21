@@ -3,7 +3,7 @@
 <?php
 $naslov = 'Kako prepoznati phishing e-mail u 30 sekundi — SecureLine';
 $opis = 'Pet znakova upozorenja koje bi svaki zaposlenik trebao znati prije nego što klikne na sumnjivu poveznicu.';
-$aktivna = 'blog';
+$trenutnaStranica = 'blog.php';
 include 'includes/header.php';
 ?>
 

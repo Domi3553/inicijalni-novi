@@ -3,7 +3,7 @@
 <?php
 $naslov = 'Ransomware: kako se manje tvrtke mogu pripremiti — SecureLine';
 $opis = 'Praktičan pregled sigurnosnih kopija, segmentacije mreže i planiranja odgovora na sigurnosni incident.';
-$aktivna = 'blog';
+$trenutnaStranica = 'blog.php';
 include 'includes/header.php';
 ?>
 

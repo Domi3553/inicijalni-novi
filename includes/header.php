@@ -1,7 +1,15 @@
 <?php
 // TSD-4RT | DB | 20. 10. 2026.
 // includes/header.php — zajedničko zaglavlje svih stranica.
-// Stranica prije uključivanja postavlja: $naslov, $opis i $aktivna (slug aktivne poveznice u izborniku).
+// Stranica prije uključivanja postavlja: $naslov, $opis i $trenutnaStranica (datoteka čija je poveznica u izborniku aktivna).
+
+$izbornik = [
+    "index.php"   => "Početna",
+    "o-nama.php"  => "O nama",
+    "usluge.php"  => "Usluge",
+    "blog.php"    => "Novosti",
+    "kontakt.php" => "Kontakt",
+];
 ?>
 <html lang="hr">
 <head>
@@ -27,11 +35,12 @@
     </a>
     <button class="nav-toggle" aria-label="Otvori navigaciju" aria-expanded="false"><span></span></button>
     <nav class="main-nav" aria-label="Glavna navigacija">
-      <a href="index.php"<?= $aktivna === 'index' ? ' aria-current="page"' : '' ?>>Početna</a>
-      <a href="o-nama.php"<?= $aktivna === 'o-nama' ? ' aria-current="page"' : '' ?>>O nama</a>
-      <a href="usluge.php"<?= $aktivna === 'usluge' ? ' aria-current="page"' : '' ?>>Usluge</a>
-      <a href="blog.php"<?= $aktivna === 'blog' ? ' aria-current="page"' : '' ?>>Novosti</a>
-      <a href="kontakt.php"<?= $aktivna === 'kontakt' ? ' aria-current="page"' : '' ?>>Kontakt</a>
+      <?php
+      foreach ($izbornik as $datoteka => $tekst) {
+          $oznaka = $datoteka === $trenutnaStranica ? ' class="aktivna" aria-current="page"' : '';
+          echo "<a href=\"$datoteka\"$oznaka>$tekst</a>\n";
+      }
+      ?>
     </nav>
   </div>
 </header>
