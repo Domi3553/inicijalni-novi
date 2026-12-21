@@ -9,13 +9,7 @@ require_once "dijelovi/funkcije.php";
 
 date_default_timezone_set('Europe/Zagreb');
 $sat = (int) date("G");
-if ($sat < 12) {
-    $pozdrav = 'Dobro jutro';
-} elseif ($sat < 18) {
-    $pozdrav = 'Dobar dan';
-} else {
-    $pozdrav = 'Dobra večer';
-}
+$pozdrav = pozdravPremaSatu($sat);
 
 $misljenja = [
     [

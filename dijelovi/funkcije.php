@@ -31,3 +31,14 @@ function jeOtvoreno($dan, $sat) {
     }
     return false;
 }
+
+// Vraća pozdrav prema dobu dana.
+function pozdravPremaSatu($sat) {
+    if ($sat < 12) {
+        return "Dobro jutro";
+    }
+    if ($sat < 18) {
+        return "Dobar dan";
+    }
+    return "Dobra večer";
+}
