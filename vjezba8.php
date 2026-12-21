@@ -84,7 +84,7 @@ $ocjene = [4, 5, 3, 5, 2];
 $prosjek = array_sum($ocjene) / count($ocjene);
 echo "<p>Prosjek ocjena: " . number_format($prosjek, 2, ",", ".") . "<br>";
 
-rsort($ocjene);   // mijenja sam niz, zato se rezultat ne sprema u novu varijablu
+rsort($ocjene);  
 echo "Ocjene silazno: " . implode(", ", $ocjene) . "</p>";
 
 $tehnologije = explode(",", "HTML,CSS,PHP,SQL");

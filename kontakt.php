@@ -5,15 +5,14 @@ $naslov = 'Kontakt — SecureLine';
 $opis = 'Javite nam se za ponudu analize sigurnosti weba ili edukacije zaposlenika. Adresa: Ivana Gundulića 14, Daruvar.';
 $trenutnaStranica = 'kontakt.php';
 
+require_once "dijelovi/funkcije.php";
+
 date_default_timezone_set('Europe/Zagreb');
 $dan = (int) date("N");
 $sat = (int) date("G");
 
-if ($dan >= 1 && $dan <= 5 && $sat >= 8 && $sat < 16) {
-    $poruka = 'Otvoreno — radimo do 16:00';
-    $klasa = 'status-otvoreno';
-} elseif ($dan === 6 && $sat >= 9 && $sat < 13) {
-    $poruka = 'Otvoreno — radimo do 13:00';
+if (jeOtvoreno($dan, $sat)) {
+    $poruka = $dan === 6 ? 'Otvoreno — radimo do 13:00' : 'Otvoreno — radimo do 16:00';
     $klasa = 'status-otvoreno';
 } else {
     if ($dan >= 1 && $dan <= 5 && $sat < 8) {

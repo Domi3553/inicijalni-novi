@@ -5,6 +5,8 @@ $naslov = 'SecureLine — informacijska sigurnost za tvrtke';
 $opis = 'SecureLine analizira sigurnost web sustava i educira zaposlenike o informacijskoj sigurnosti. Sigurnost bez kompromisa.';
 $trenutnaStranica = 'index.php';
 
+require_once "dijelovi/funkcije.php";
+
 date_default_timezone_set('Europe/Zagreb');
 $sat = (int) date("G");
 if ($sat < 12) {
@@ -134,7 +136,7 @@ include 'includes/header.php';
             $zbrojOcjena += $misljenje["ocjena"];
         ?>
         <figure class="card testimonial">
-          <p class="stars" role="img" aria-label="Ocjena <?= $misljenje["ocjena"] ?> od 5"><?php for ($z = 1; $z <= 5; $z++) { echo $z <= $misljenje["ocjena"] ? '★' : '☆'; } ?></p>
+          <p class="stars" role="img" aria-label="Ocjena <?= $misljenje["ocjena"] ?> od 5"><?= zvjezdice($misljenje["ocjena"]) ?></p>
           <blockquote><?= $misljenje["tekst"] ?></blockquote>
           <figcaption><?= $misljenje["ime"] ?></figcaption>
         </figure>

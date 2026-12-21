@@ -6,7 +6,7 @@ $opis = 'Analiza sigurnosti web sustava, edukacija zaposlenika i izrada sigurnos
 $trenutnaStranica = 'usluge.php';
 
 require 'podaci/usluge.php';
-require 'includes/funkcije.php';
+require_once "dijelovi/funkcije.php";
 
 const CIJENA_PO_RACUNALU = 12;
 const PRAG_ZA_POPUST = 20;
@@ -37,7 +37,7 @@ include 'includes/header.php';
             <path d="M14.5 15V13A3 3 0 0 1 20.5 13V15" stroke="currentColor" stroke-width="1.6" fill="none"/>
           </svg>
           <h3><?= $usluge[0]["naziv"] ?><?php if ($usluge[0]["cijena"] < 500) { echo ' <span class="badge-povoljno">Povoljno</span>'; } ?></h3>
-          <p class="service-price">od <?= number_format($usluge[0]["cijena"], 2, ',', '.') ?> € + PDV</p>
+          <p class="service-price">od <?= formatirajCijenu($usluge[0]["cijena"]) ?> + PDV</p>
           <p>Provjeravamo vaše web stranice i aplikacije i tražimo ranjivosti prije nego što ih pronađe netko drugi. Nakon analize dobivate izvještaj s jasno rangiranim nalazima i preporukama za popravak.</p>
         </div>
 
@@ -48,7 +48,7 @@ include 'includes/header.php';
             <path d="M28 15 L35 18V24C35 29 31.5 32.5 28 34C24.5 32.5 21 29 21 24V18L28 15Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
           </svg>
           <h3><?= $usluge[1]["naziv"] ?><?php if ($usluge[1]["cijena"] < 500) { echo ' <span class="badge-povoljno">Povoljno</span>'; } ?></h3>
-          <p class="service-price">od <?= number_format($usluge[1]["cijena"], 2, ',', '.') ?> € + PDV</p>
+          <p class="service-price">od <?= formatirajCijenu($usluge[1]["cijena"]) ?> + PDV</p>
           <p>Radionice o prepoznavanju phishinga, sigurnim lozinkama i svakodnevnim rizicima — prilagođene i općim zaposlenicima i IT timovima. Uključuje i simulirane phishing kampanje po dogovoru.</p>
         </div>
 
@@ -60,7 +60,7 @@ include 'includes/header.php';
             <path d="M15 25 L18 28 L25 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
           </svg>
           <h3><?= $usluge[2]["naziv"] ?><?php if ($usluge[2]["cijena"] < 500) { echo ' <span class="badge-povoljno">Povoljno</span>'; } ?></h3>
-          <p class="service-price">od <?= number_format($usluge[2]["cijena"], 2, ',', '.') ?> € + PDV</p>
+          <p class="service-price">od <?= formatirajCijenu($usluge[2]["cijena"]) ?> + PDV</p>
           <p>Pomažemo definirati jasna pravila i procedure za rukovanje podacima, lozinkama i pristupom sustavima — dokumente koje vaš tim doista razumije i koristi.</p>
         </div>
 
@@ -72,7 +72,7 @@ include 'includes/header.php';
     <div class="container">
       <div class="section-head">
         <h2>Cijene usluga</h2>
-        <p>Početne cijene bez PDV-a i s PDV-om od <?= PDV ?> %.</p>
+        <p>Početne cijene bez PDV-a i s PDV-om od <?= PDV * 100 ?> %.</p>
       </div>
 
       <div class="table-scroll">
@@ -97,16 +97,16 @@ include 'includes/header.php';
               echo "<tr>";
               echo "<td>" . $usluga["naziv"] . "</td>";
               echo "<td class=\"cat\">" . $usluga["opis"] . "</td>";
-              echo "<td class=\"price\">" . number_format($usluga["cijena"], 2, ',', '.') . " €</td>";
-              echo "<td class=\"price\">" . number_format($iznosPdv, 2, ',', '.') . " €</td>";
-              echo "<td class=\"price\">" . number_format($ukupno, 2, ',', '.') . " €</td>";
+              echo "<td class=\"price\">" . formatirajCijenu($usluga["cijena"]) . "</td>";
+              echo "<td class=\"price\">" . formatirajCijenu($iznosPdv) . "</td>";
+              echo "<td class=\"price\">" . formatirajCijenu($ukupno) . "</td>";
               echo "</tr>\n";
           }
           ?>
         </tbody>
       </table>
       </div>
-      <p class="pricing-note">Broj usluga: <?= count($usluge) ?>. Zbroj ukupnih cijena: <strong><?= number_format($zbrojUkupno, 2, ',', '.') ?> €</strong>.</p>
+      <p class="pricing-note">Broj usluga: <?= count($usluge) ?>. Zbroj ukupnih cijena: <strong><?= formatirajCijenu($zbrojUkupno) ?></strong>.</p>
     </div>
   </section>
 
@@ -174,7 +174,7 @@ include 'includes/header.php';
                   $iznos = $iznos * (100 - POPUST_POSTOTAK) / 100;
                   $klasaRetka = ' class="popust"';
               }
-              echo "<tr$klasaRetka><td>$broj</td><td class=\"price\">" . number_format($iznos, 2, ',', '.') . " €</td></tr>\n";
+              echo "<tr$klasaRetka><td>$broj</td><td class=\"price\">" . formatirajCijenu($iznos) . "</td></tr>\n";
           }
           ?>
         </tbody>
