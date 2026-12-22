@@ -30,7 +30,7 @@ uvjeti.php              Uvjeti korištenja
 proba.php               Probna stranica s osnovnim PHP varijablama
 includes/header.php     Zajedničko zaglavlje (logotip, izbornik)
 includes/footer.php     Zajedničko podnožje (podaci o tvrtki, pravno, mreže)
-dijelovi/funkcije.php   Konstanta PDV i zajedničke funkcije (cijene, zvjezdice, radno vrijeme)
+includes/funkcije.php   Konstanta PDV i zajedničke funkcije (cijene, zvjezdice, radno vrijeme)
 css/style.css           Sav stil
 js/main.js              Mobilni izbornik, validacija formi, slanje na Formspree
 images/favicon.svg      Favicon

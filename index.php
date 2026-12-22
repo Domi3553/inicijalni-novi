@@ -5,7 +5,7 @@ $naslov = 'SecureLine — informacijska sigurnost za tvrtke';
 $opis = 'SecureLine analizira sigurnost web sustava i educira zaposlenike o informacijskoj sigurnosti. Sigurnost bez kompromisa.';
 $trenutnaStranica = 'index.php';
 
-require_once "dijelovi/funkcije.php";
+require_once "includes/funkcije.php";
 
 date_default_timezone_set('Europe/Zagreb');
 $sat = (int) date("G");

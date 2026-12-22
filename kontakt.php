@@ -5,7 +5,7 @@ $naslov = 'Kontakt — SecureLine';
 $opis = 'Javite nam se za ponudu analize sigurnosti weba ili edukacije zaposlenika. Adresa: Ivana Gundulića 14, Daruvar.';
 $trenutnaStranica = 'kontakt.php';
 
-require_once "dijelovi/funkcije.php";
+require_once "includes/funkcije.php";
 
 date_default_timezone_set('Europe/Zagreb');
 $dan = (int) date("N");
